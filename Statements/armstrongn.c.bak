@@ -1,0 +1,32 @@
+#include<stdio.h>
+void main()
+{
+	int n,j,i,temp,sum=0,count=0,ans=1,rem;
+	printf("Enter the value of j=");
+	scanf("%d",&j);
+	for(j = 1;j <=n ; j++)
+	{
+		temp = n;
+		while(temp > 0)
+		{
+			count++;
+			temp = temp / 10;
+		}
+		temp = n;
+		while(temp > 0)
+		{
+			ans = 1;
+			rem = temp % 10;
+			for(i=1;i <= count;i++)
+			{
+				ans = ans * rem;
+			}
+			sum = sum + ans;
+			temp=temp/10;
+		}
+		if(n == ans)
+		printf("%d is armstrong number\n",n);
+		else
+		printf("%d is not armstrong number\n ",n);
+	}
+}	

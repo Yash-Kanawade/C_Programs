@@ -1,0 +1,121 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node 
+{
+    int data;
+    struct node* next;
+};
+
+void createlinklist(struct node**);
+void displaylinklist(struct node*);
+void insertatfirst(struct node**);
+struct node* createnode();
+
+void main()
+{
+    int choice;
+    struct node* first_node = NULL;
+
+    do
+    {
+    puts("1 : creatlinklist");
+    puts("2 : displaylinklist");
+    puts("3 : insertlinklist at first");
+    puts("4 : insertatlast");
+    puts("0 : exit");
+
+    puts("enter your choice");
+    scanf("%d",&choice);
+
+    
+        switch(choice)
+        {
+            case 1 : createlinklist(&first_node);
+                break;
+            case 2 : displaylinklist(first_node);
+                break;
+            case 3 : insertatfirst(&first_node);
+                break; 
+            case 4 : insertatlast(&first_node);
+                break;
+        }
+    } while (choice != 0);
+    
+}
+
+void createlinklist(struct node** head)
+{
+    struct node* new_node = NULL;
+    struct node* temp_node = *head;
+
+    new_node = createnode();
+
+    if(*head == NULL)
+    {
+        *head = new_node;
+    }
+    else
+    {
+        while(temp_node -> next != NULL)
+        {
+            temp_node = temp_node -> next;
+        }
+        temp_node -> next = new_node;
+    }
+
+}
+
+struct node* createnode()
+{
+    int value ;
+    struct node* p_newnode = NULL;
+    p_newnode = (struct node*) malloc(sizeof(struct node));
+    
+    if(p_newnode == NULL)
+    {
+        puts("Error in memory allocation");
+        exit(EXIT_FAILURE);
+    }
+
+    puts("enter the data");
+    scanf("%d", &value);
+
+    p_newnode ->data = value;
+    p_newnode -> next = NULL;
+
+    return p_newnode;
+}
+
+void displaylinklist(struct node* head)
+{
+    if(head == NULL)
+    {
+        puts("linklist is empty");
+    }
+
+    else
+    {
+        while(head != NULL)
+        {
+            printf("%d ->",head -> data);
+            head = head -> next;
+        }
+    }
+    printf("\n\n");
+}
+
+
+void insertatfirst(struct node** head)
+{
+    struct node* q_newnode = NULL;
+    q_newnode = createnode();
+
+    q_newnode -> next = *head;
+    *head = q_newnode;
+}
+
+void insertatlast(struct node** head)
+{
+    createlinklist(head);
+}
